@@ -101,7 +101,6 @@ commit message模型约定
 ![release note流程图](http://img1.tbcdn.cn/L1/461/1/32dbb38a1ac08b3f0bad14e5a06a9f173bfcf409)  
 ![release note参数规约]()  
 
-
 ### 系统架构  
 根据我们的业务流程，可以将后台分为7个功能模块，上层模块只负责调用下层模块，保证后台结构清晰    
 ![系统架构图](http://img4.tbcdn.cn/L1/461/1/985ee20e1757abe6258d340a57f6b64dae909788)  
@@ -166,8 +165,8 @@ commit message模型约定
 4. 超过一定时间没有使用我们服务，将不再对该项目进行同步，保证系统性能，减轻gitlab服务器端压力    
 
 **数据监控 & 应急方案**  
-
-
+1. 因为服务器端通过http请求访问gitlab的接口,所以在请求失败的情况下对gitlab返回的错误码打上Log,通过alimonitor定时的分析Log日志我们可得知gitlab服务器的运行状态.  
+2. 频繁地向数据库请求数据也有可能造成服务器宕机,可以通过主备数据库方案进行解决.例如Mysql+Keepalive.
 ### 技术风险点  
 1. Gitlab负载过重，过频繁请求API可能被拒绝或导致Gitlab崩溃（可控）  
 解决方案：定时轮询Gitlab数据缓存到本地数据库  
